@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Кітапхана процесі</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 30px;
+    background-color: #f0f0f0;
+  }
+  .container {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+  input, button {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+  }
+  .output {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Кітапхана процесі</h2>
+
+  <label>Кітап атауын енгізіңіз:</label>
+  <input type="text" id="bookName" placeholder="Кітап атауы">
+
+  <label>Оқырманның қарызы бар ма?</label>
+  <select id="debt">
+    <option value="no">Жоқ</option>
+    <option value="yes">Иә</option>
+  </select>
+
+  <button onclick="borrowBook()">Кітапты сұрау</button>
+
+  <div class="output" id="result"></div>
+</div>
+
+<script>
+  // Мысал үшін кітап қорын анықтаймыз
+  const books = ["Абай Құнанбаев", "Шоқан Уәлиханов", "Қобыланды батыр"];
+
+  function borrowBook() {
+    const bookName = document.getElementById("bookName").value.trim();
+    const debt = document.getElementById("debt").value;
+    const resultDiv = document.getElementById("result");
+
+    if (!bookName) {
+      resultDiv.textContent = "Кітап атауын енгізіңіз!";
+      return;
+    }
+
+    if (!books.includes(bookName)) {
+      resultDiv.textContent = "Кітап жоқ.";
+      return;
+    }
+
+    if (debt === "yes") {
+      resultDiv.textContent = "Қарызды өтеңіз, кітап бере алмаймыз.";
+      return;
+    }
+
+    resultDiv.textContent = `Кітап "${bookName}" оқырманға берілді және тіркелді.`;
+  }
+</script>
+
+</body>
+</html>
